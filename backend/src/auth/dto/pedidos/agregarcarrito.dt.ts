@@ -1,0 +1,13 @@
+import { IsInt, Min } from 'class-validator';
+
+export class AgregarCarritoDto {
+    @IsInt()
+    @Min(1)
+    menuId: number;
+
+    @IsInt()
+    @Min(1)
+    cantidad: number;
+}
+
+

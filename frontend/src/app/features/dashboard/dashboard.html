@@ -1,0 +1,183 @@
+<div class="dashboard-container">
+  <mat-sidenav-container class="sidenav-full-height">
+    <!--la barra lateral que se abre al presionar el icono de usuario-->
+    
+<mat-sidenav #drawer mode="over" position="end" class="sidebar-menu">
+    <!-- Sidebar reutilizable -->
+    <app-sidebar [drawer]="drawer"></app-sidebar>
+  </mat-sidenav>
+    <!--finaliza los elementos que contiene la barra de despliegue-->
+
+    <mat-sidenav-content>
+ <app-header [drawer]="drawer"></app-header>
+      <div class="bordes-redondos">
+        <div class="barracontenido">
+          <mat-grid-list cols="5" rowHeight="100px" class="category-grid">
+            <mat-grid-tile (click)="goToCategory(2)">
+              <div class="category-item">
+                <div class="icon-circle">
+                  <img
+                    src="assets/icons/principal/snacks.png"
+                    alt="Icono de Snacks"
+                    class="custom-icon"
+                  />
+                </div>
+                <span>Snacks</span>
+              </div>
+            </mat-grid-tile>
+            <mat-grid-tile (click)="goToCategory(4)">
+              <div class="category-item">
+                <div class="icon-circle">
+                  <img
+                    src="assets/icons/principal/platillos.png"
+                    alt="Icono de Snacks"
+                    class="custom-icon"
+                  />
+                </div>
+                <span>Platillos</span>
+              </div>
+            </mat-grid-tile>
+            <mat-grid-tile (click)="goToCategory(3)">
+              <div class="category-item">
+                <div class="icon-circle">
+                  <img
+                    src="assets/icons/principal/vegetariano.png"
+                    alt="Icono de Snacks"
+                    class="custom-icon"
+                  />
+                </div>
+                <span>Vegetariano</span>
+              </div>
+            </mat-grid-tile>
+            <mat-grid-tile (click)="goToCategory(5)">
+              <div class="category-item">
+                <div class="icon-circle">
+                  <img
+                    src="assets/icons/principal/postres.png"
+                    alt="Icono de Snacks"
+                    class="custom-icon"
+                  />
+                </div>
+                <span>Postres</span>
+              </div>
+            </mat-grid-tile>
+            <mat-grid-tile (click)="goToCategory(1)">
+              <div class="category-item">
+                <div class="icon-circle">
+                  <img
+                    src="assets/icons/principal/bebidas.png"
+                    alt="Icono de Snacks"
+                    class="custom-icon"
+                  />
+                </div>
+                <span>Bebidas</span>
+              </div>
+            </mat-grid-tile>
+          </mat-grid-list>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <h3>Más Vendidos</h3>
+            <a href="#">Ver Más</a>
+          </div>
+          <div class="card-list">
+            <mat-card class="food-card">
+              <img
+                mat-card-image
+                src="/assets/images/logo.svg"
+                alt="Burger"
+              />
+              <div class="price-overlay">Q85.00</div>
+            </mat-card>
+            <mat-card class="food-card">
+              <img mat-card-image src="/assets/images/logo.svg" alt="Pizza" />
+              <div class="price-overlay">Q120.00</div>
+            </mat-card>
+            <mat-card class="food-card">
+              <img mat-card-image src="/assets/images/logo.svg" alt="Salad" />
+              <div class="price-overlay">Q65.00</div>
+            </mat-card>
+            <mat-card class="food-card">
+              <img mat-card-image src="/assets/images/logo.svg" alt="Salad" />
+              <div class="price-overlay">Q65.00</div>
+            </mat-card>
+          </div>
+        </div>
+
+        <div class="section-descuentos">
+          <div class="card-scroll-container">
+            <mat-card class="promo-card">
+              <div class="promo-text-container">
+                <div class="decorative-circle top-left"></div>
+                <div class="decorative-circle top-right"></div>
+                <p class="promo-title">Experiencia deliciosa en descuento</p>
+                <p class="promo-percentage">30%</p>
+                <div class="decorative-circle bottom-left"></div>
+              </div>
+              <div class="promo-image-container">
+                <img src="assets/images/logo.svg" alt="Pizza en Descuento" />
+              </div>
+            </mat-card>
+            <mat-card class="promo-card">
+              <div class="promo-text-container">
+                <div class="decorative-circle top-left"></div>
+                <div class="decorative-circle top-right"></div>
+                <p class="promo-title">Hamburguesa doble a</p>
+                <p class="promo-percentage">2x1</p>
+                <div class="decorative-circle bottom-left"></div>
+              </div>
+              <div class="promo-image-container">
+                <img
+                  src="assets/images/logo.svg"
+                  alt="Hamburguesa en Descuento"
+                />
+              </div>
+            </mat-card>
+            <mat-card class="promo-card">
+              <div class="promo-text-container">
+                <div class="decorative-circle top-left"></div>
+                <div class="decorative-circle top-right"></div>
+                <p class="promo-title">Disfruta nuestros Postres con</p>
+                <p class="promo-percentage">50% OFF</p>
+                <div class="decorative-circle bottom-left"></div>
+              </div>
+              <div class="promo-image-container">
+                <img src="assets/images/logo.svg" alt="Postres en Descuento" />
+              </div>
+            </mat-card>
+          </div>
+
+          <div class="pagination-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+
+        <div class="recomendaciones">
+          <h1>Recomendaciones</h1>
+          <div class="recommendation-grid">
+            <mat-card class="recommendation-card">
+              <img
+                src="assets/images/logo.svg"
+                alt="Producto 1"
+                class="card-image-rec"
+              />
+              <div class="price-overlay-rec">Q45.00</div>
+            </mat-card>
+            <mat-card class="recommendation-card">
+              <img
+                src="assets/images/logo.svg"
+                alt="Producto 8"
+                class="card-image-rec"
+              />
+              <div class="price-overlay-rec">Q70.00</div>
+            </mat-card>
+          </div>
+        </div>
+      </div>
+     <app-bottom-nav></app-bottom-nav>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

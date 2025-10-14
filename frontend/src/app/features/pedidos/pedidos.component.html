@@ -1,0 +1,87 @@
+<div class="app-layout">
+  <mat-sidenav-container class="sidenav-container">
+    
+    <!-- Sidebar -->
+    <mat-sidenav #drawer mode="over" position="end" class="sidebar-menu">
+      <app-sidebar [drawer]="drawer"></app-sidebar>
+    </mat-sidenav>
+
+    <div class="content">
+
+      <!-- Header -->
+      <app-header [drawer]="drawer"></app-header>
+
+      <!-- Contenedor de Pedidos -->
+      <div class="pedidos-container">
+        <h2>Mis Pedidos</h2>
+
+        <div *ngIf="cargandoInicial">
+          <p>Cargando pedidos...</p>
+        </div>
+
+        <div *ngIf="!cargandoInicial && pedidos.length === 0">
+          <p>No tienes pedidos realizados.</p>
+        </div>
+
+        <div *ngFor="let pedido of pedidos" class="pedido-card">
+          <div class="pedido-header">
+            <h3>Pedido #{{ pedido.PedidoID }}</h3>
+            <span>{{ pedido.FechaCreacion | date:'short' }}</span>
+            <span class="estado">{{ pedido.EstadoPedido }}</span>
+            <span>Tiempo estimado: {{ pedido.TiempoEstimadoEntrega }}</span>
+            <span>Total: Q{{ pedido.total }}</span>
+          </div>
+          <button class="btn-detalles" mat-raised-button color="primary" (click)="verDetalles(pedido.PedidoID)">
+            Ver Detalles
+          </button>
+        </div>
+      </div>
+
+      <!-- Overlay para detalles del pedido -->
+      <div class="detalles-overlay" *ngIf="pedidoSeleccionadoId">
+        <div class="detalles-modal">
+          <h3>Detalles del Pedido #{{ pedidoSeleccionadoId }}</h3>
+          <button class="cerrar" mat-icon-button (click)="cerrarDetalles()">
+            <mat-icon>close</mat-icon>
+          </button>
+
+          <div *ngIf="cargandoDetalles" class="cargando-texto">
+            Cargando detalles...
+          </div>
+
+          <!-- Lista de detalles del pedido -->
+          <div *ngIf="!cargandoDetalles && detallesPedido.length > 0">
+            <div *ngFor="let detalle of detallesPedido" class="detalle-item">
+              <img *ngIf="detalle.menu?.Imagen; else noImg" [src]="detalle.menu?.Imagen" alt="{{detalle.productos?.NombreProducto}}">
+              <ng-template #noImg>
+                <div class="no-image">Sin imagen</div>
+              </ng-template>
+              <div class="info">
+                <h4>{{ detalle.productos?.NombreProducto }}</h4>
+                <p>{{ detalle.menu?.Descripcion }}</p>
+                <p>Cantidad: {{ detalle.Cantidad }}</p>
+                <p>Subtotal: Q{{ detalle.SubTotal }}</p>
+              </div>
+            </div>
+
+            <!-- Botón para marcar como recibido -->
+            <div class="boton-recibido-container">
+              <button mat-raised-button color="accent" (click)="pedidoRecibido(pedidoSeleccionadoId!)">
+                Pedido recibido
+              </button>
+            </div>
+          </div>
+
+          <div *ngIf="!cargandoDetalles && detallesPedido.length === 0">
+            <p>No hay detalles para este pedido.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom navigation -->
+    <app-bottom-nav></app-bottom-nav>
+
+  </mat-sidenav-container>
+</div>

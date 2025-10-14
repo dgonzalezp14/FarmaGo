@@ -1,0 +1,24 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-title>Iniciar sesión</mat-card-title>
+    <form (ngSubmit)="onSubmit()" [formGroup]="form">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="Correo" type="email" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Contraseña</mat-label>
+        <input matInput formControlName="Contrasena" type="password" required />
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+        Iniciar sesión
+      </button>
+    </form>
+    <button mat-raised-button color="accent" class="back-button" routerLink="/">
+  Volver
+</button>
+
+  </mat-card>
+</div>

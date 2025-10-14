@@ -1,0 +1,37 @@
+
+FROM node:18-bullseye-slim AS builder
+WORKDIR /app
+
+
+COPY package*.json ./
+
+
+RUN npm ci
+
+COPY . .
+
+# Generamos el cliente de Prisma (genera archivos dentro de node_modules/@prisma/client)
+RUN npx prisma generate
+
+RUN npm run build
+
+# ---------- STAGE: production ----------
+FROM node:18-bullseye-slim AS production
+WORKDIR /app
+ENV NODE_ENV=production
+
+# Copiamos package.json para tener metadatos
+COPY package*.json ./
+
+# Copiamos node_modules compilado del builder (contiene @prisma/client generado)
+COPY --from=builder /app/node_modules ./node_modules
+
+# Copiamos el código compilado y la carpeta prisma 
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/prisma ./prisma
+
+RUN useradd -ms /bin/bash nestuser && chown -R nestuser /app
+USER nestuser
+
+EXPOSE 3000
+CMD ["node", "dist/src/main.js"]

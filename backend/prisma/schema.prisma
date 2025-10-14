@@ -1,0 +1,210 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model usuarios {
+  UsuarioID     Int           @id @default(autoincrement())
+  Contrasena    String        @db.VarChar(500)
+  FechaCreacion DateTime?     @db.DateTime(0)
+  UltimoLogin   DateTime?     @db.DateTime(0)
+  Activo        Boolean?
+  TipoUsuarioID Int?
+  CorreoUsuario String        @unique(map: "CorreoUsuario_UNIQUE") @db.VarChar(45)
+  tiposusuario  tiposusuario? @relation(fields: [TipoUsuarioID], references: [TipoUsuarioID], onDelete: NoAction, onUpdate: NoAction, map: "usuarios_ibfk_1")
+
+  @@index([TipoUsuarioID], map: "TipoUsuarioID")
+}
+
+model categorias {
+  CategoriaID     Int      @id
+  NombreCategoria String?  @db.VarChar(50)
+  Imagen          Bytes?   @db.MediumBlob
+  Activo          Boolean?
+  menus           menus[]
+}
+
+model clientes {
+  ClienteID                 Int           @id @default(autoincrement())
+  Nombres                   String?       @db.VarChar(50)
+  Apellidos                 String?       @db.VarChar(50)
+  Celular                   String?       @db.VarChar(50)
+  Correo                    String?       @unique(map: "Correo_UNIQUE") @db.VarChar(50)
+  Contrase_a                String?       @map("Contraseña") @db.LongText
+  LatitudDireccion_Default  Decimal?      @db.Decimal(10, 7)
+  LongitudDireccion_Default Decimal?      @db.Decimal(10, 7)
+  LatitudDireccion_Actual   Decimal?      @db.Decimal(10, 7)
+  LongitudDireccion_Actual  Decimal?      @db.Decimal(10, 7)
+  FechaCreacion             DateTime?     @db.DateTime(0)
+  Activo                    Boolean?
+  calle                     String?       @db.VarChar(45)
+  colonia                   String?       @db.VarChar(60)
+  avenida                   String?       @db.VarChar(45)
+  numero_casa               String?       @db.VarChar(45)
+  departamento              String?       @db.VarChar(45)
+  zona                      String?       @db.VarChar(45)
+  municipio                 String?       @db.VarChar(45)
+  carritoitem               carritoitem[]
+  pedidos                   pedidos[]
+}
+
+model detallespedidos {
+  DetallePedidoID Int        @id @default(autoincrement())
+  Cantidad        Int?
+  SubTotal        Decimal?   @db.Decimal(6, 2)
+  CostoEnvio      Decimal?   @db.Decimal(6, 2)
+  PedidoID        Int?
+  MenuID          Int?
+  menus           menus?     @relation(fields: [MenuID], references: [MenuID], onDelete: NoAction, onUpdate: NoAction, map: "detallespedidos_ibfk_2")
+  pedidos         pedidos?   @relation(fields: [PedidoID], references: [PedidoID], onDelete: NoAction, onUpdate: NoAction, map: "detallespedidos_ibfk_1")
+  facturas        facturas[]
+
+  @@index([MenuID], map: "MenuID")
+  @@index([PedidoID], map: "pedidos_fk_idx")
+}
+
+model facturas {
+  FacturaID       Int              @id
+  Total           Decimal?         @db.Decimal(6, 2)
+  FechaEmision    DateTime?        @db.DateTime(0)
+  DetallePedidoID Int?
+  MetodoDePagoID  Int?
+  detallespedidos detallespedidos? @relation(fields: [DetallePedidoID], references: [DetallePedidoID], onDelete: NoAction, onUpdate: NoAction, map: "facturas_ibfk_1")
+  metodosdepago   metodosdepago?   @relation(fields: [MetodoDePagoID], references: [MetodoDePagoID], onDelete: NoAction, onUpdate: NoAction, map: "facturas_ibfk_2")
+
+  @@index([MetodoDePagoID], map: "MetodoDePagoID")
+  @@index([DetallePedidoID], map: "detallePedido_fk_idx")
+}
+
+model menus {
+  MenuID              Int               @id
+  Precio              Decimal?          @db.Decimal(6, 2)
+  Descripcion         String?           @db.VarChar(200)
+  Imagen              Bytes?            @db.MediumBlob
+  Activo              Boolean?
+  ProductoID          Int?
+  CategoriaID         Int?
+  UbicacionID         Int?
+  MasVendido          Boolean?
+  TieneDescuento      Boolean?
+  PorcentajeDescuento Decimal?          @db.Decimal(4, 2)
+  EsRecomendado       Boolean?
+  carritoitem         carritoitem[]
+  detallespedidos     detallespedidos[]
+  categorias          categorias?       @relation(fields: [CategoriaID], references: [CategoriaID], onDelete: NoAction, onUpdate: NoAction, map: "menus_ibfk_1")
+  productos           productos?        @relation(fields: [ProductoID], references: [ProductoID], onDelete: NoAction, onUpdate: NoAction, map: "menus_ibfk_2")
+  ubicaciones         ubicaciones?      @relation(fields: [UbicacionID], references: [UbicacionID], onDelete: NoAction, onUpdate: NoAction, map: "menus_ibfk_3")
+
+  @@index([CategoriaID], map: "CategoriaID")
+  @@index([ProductoID], map: "ProductoID")
+  @@index([UbicacionID], map: "UbicacionID")
+}
+
+model metodosdepago {
+  MetodoDePagoID Int        @id
+  Descripcion    String?    @db.VarChar(50)
+  facturas       facturas[]
+}
+
+model pedidos {
+  PedidoID              Int               @id @default(autoincrement())
+  FechaCreacion         DateTime?         @db.DateTime(0)
+  EstadoPedido          String?           @db.VarChar(50)
+  TiempoEstimadoEntrega String?           @db.VarChar(50)
+  TiempoRealEntrega     String?           @db.VarChar(50)
+  ClienteID             Int?
+  RepartidorID          Int?
+  costoEnvio            Decimal?          @db.Decimal(6, 2)
+  total                 Decimal?          @db.Decimal(6, 2)
+  direcionEntrega       String?           @db.VarChar(300)
+  detallespedidos       detallespedidos[]
+  clientes              clientes?         @relation(fields: [ClienteID], references: [ClienteID], onDelete: NoAction, onUpdate: NoAction, map: "clientes_fk")
+  repartidor            repartidor?       @relation(fields: [RepartidorID], references: [RepartidorID], onDelete: NoAction, onUpdate: NoAction, map: "pedidos_ibfk_2")
+
+  @@index([RepartidorID], map: "RepartidorID")
+  @@index([ClienteID], map: "clientes_fk_idx")
+}
+
+model productos {
+  ProductoID     Int      @id
+  NombreProducto String?  @db.VarChar(100)
+  Activo         Boolean?
+  menus          menus[]
+}
+
+model repartidor {
+  RepartidorID             Int        @id
+  NombresRepartidor        String?    @db.VarChar(50)
+  ApellidosRepartidor      String?    @db.VarChar(50)
+  DPI                      String?    @db.VarChar(15)
+  Telefono                 String?    @db.VarChar(15)
+  FechaNacimiento          DateTime?  @db.Date
+  FechaIngreso             DateTime?  @db.DateTime(0)
+  LatitudDireccion_Ultima  Decimal?   @db.Decimal(10, 7)
+  LongitudDireccion_Ultima Decimal?   @db.Decimal(10, 7)
+  LatitudDireccion_Actual  Decimal?   @db.Decimal(10, 7)
+  LongitudDireccion_Actual Decimal?   @db.Decimal(10, 7)
+  Activo                   Boolean?
+  VehiculoID               Int?
+  pedidos                  pedidos[]
+  vehiculos                vehiculos? @relation(fields: [VehiculoID], references: [VehiculoID], onDelete: NoAction, onUpdate: NoAction, map: "repartidor_ibfk_1")
+
+  @@index([VehiculoID], map: "VehiculoID")
+}
+
+model tiposusuario {
+  TipoUsuarioID Int        @id
+  Descripcion   String?    @db.VarChar(50)
+  usuarios      usuarios[]
+}
+
+model tiposvehiculos {
+  TipoVehiculoID    Int         @id
+  Descripcion       String?     @db.VarChar(50)
+  LicenciaRequerida String?     @db.Char(1)
+  vehiculos         vehiculos[]
+}
+
+model ubicaciones {
+  UbicacionID        Int      @id
+  Departamento       String?  @db.VarChar(50)
+  Municipio          String?  @db.VarChar(50)
+  Direccion          String?  @db.VarChar(65)
+  CodigoPostal       String?  @db.Char(5)
+  Latitud_Direccion  Decimal? @db.Decimal(10, 7)
+  Longitud_Direccion Decimal? @db.Decimal(10, 7)
+  Activo             Boolean?
+  menus              menus[]
+}
+
+model vehiculos {
+  VehiculoID     Int             @id
+  Placa          String?         @db.VarChar(20)
+  VIN            String?         @db.VarChar(50)
+  Modelo         String?         @db.VarChar(50)
+  Activo         Boolean?
+  TipoVehiculoID Int?
+  repartidor     repartidor[]
+  tiposvehiculos tiposvehiculos? @relation(fields: [TipoVehiculoID], references: [TipoVehiculoID], onDelete: NoAction, onUpdate: NoAction, map: "vehiculos_ibfk_1")
+
+  @@index([TipoVehiculoID], map: "TipoVehiculoID")
+}
+
+model carritoitem {
+  CarritoItemID           Int      @id @default(autoincrement())
+  ClienteID               Int
+  MenuID                  Int
+  Cantidad                Int      @default(1)
+  PrecioUnitarioEnCarrito Decimal  @db.Decimal(6, 2)
+  Notas                   String?  @db.VarChar(255)
+  FechaAdicion            DateTime @default(now()) @db.DateTime(0)
+  clientes                clientes @relation(fields: [ClienteID], references: [ClienteID], onDelete: Cascade, onUpdate: NoAction, map: "fk_carrito_cliente")
+  menus                   menus    @relation(fields: [MenuID], references: [MenuID], onDelete: Cascade, onUpdate: NoAction, map: "fk_carrito_menu")
+
+  @@index([ClienteID], map: "fk_carrito_cliente")
+  @@index([MenuID], map: "fk_carrito_menu")
+}

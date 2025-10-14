@@ -1,0 +1,69 @@
+
+  <mat-nav-list>
+    <div class="sidebar-header">
+      <div class="user-info">
+        <mat-icon class="user-icon">account_circle</mat-icon>
+        <div>
+          <h4>¡Hola {{ userName }}!</h4>
+          <p>{{ userEmail }}</p>
+        </div>
+      </div>
+      <button mat-icon-button (click)="drawer.close()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <a class="menu-item" routerLink="/pedidos" (click)="drawer.close()">
+      <div class="iconos-sidebar">
+        <mat-icon>shopping_bag</mat-icon>
+      </div>
+      <span>Mis Órdenes</span>
+    </a>
+
+    <a class="menu-item" routerLink="/perfil" (click)="drawer.close()">
+      <div class="iconos-sidebar">
+        <mat-icon>person</mat-icon>
+      </div>
+      <span>Mi Perfil</span>
+    </a>
+
+    <a class="menu-item" routerLink="/direccion" (click)="drawer.close()">
+      <div class="iconos-sidebar">
+        <mat-icon>location_on</mat-icon>
+      </div>
+      <span>Dirección</span>
+    </a>
+
+    <a class="menu-item" routerLink="/pago" (click)="drawer.close()">
+      <div class="iconos-sidebar">
+        <mat-icon>credit_card</mat-icon>
+      </div>
+      <span>Método de Pago</span>
+    </a>
+
+    <mat-divider></mat-divider>
+
+    <a class="menu-item" routerLink="/contacto" (click)="drawer.close()">
+      <div class="iconos-sidebar">
+        <mat-icon>headset_mic</mat-icon>
+      </div>
+      <span>Contáctanos</span>
+    </a>
+
+    <a class="menu-item" routerLink="/faq" (click)="drawer.close()">
+      <div class="iconos-sidebar">
+        <mat-icon>help_outline</mat-icon>
+      </div>
+      <span>Preguntas Frecuentes</span>
+    </a>
+
+    <a class="menu-item bottom-item" (click)="logout()">
+      <div class="iconos-sidebar">
+        <mat-icon>logout</mat-icon>
+      </div>
+      <span>Cerrar Sesión</span>
+    </a>
+
+    <mat-divider></mat-divider>
+  </mat-nav-list>
+

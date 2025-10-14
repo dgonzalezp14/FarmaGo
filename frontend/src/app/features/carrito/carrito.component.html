@@ -1,0 +1,72 @@
+<div class="app-layout">
+  <mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #drawer mode="over" position="end" class="sidebar-menu">
+    <!-- Sidebar reutilizable -->
+    <app-sidebar [drawer]="drawer"></app-sidebar>
+  </mat-sidenav>
+    <div class="content">
+ <app-header [drawer]="drawer"></app-header>
+
+      <!--INICIA EL CONTENIDO ABAJO DE LA BARRA DE BUSQUEDA-->
+      <div class="menu-container">
+        <div class="carrito-container" *ngIf="!cargando; else cargandoTpl">
+          <h2>🛒 Tu carrito</h2>
+
+          <div *ngIf="carrito.length === 0" class="vacio">
+            <p>No tienes productos en tu carrito.</p>
+            <button
+              mat-raised-button
+              color="primary"
+              (click)="regresarAlMenu()"
+            >
+              Ir al menú
+            </button>
+          </div>
+
+          <div class="lista-items" *ngIf="carrito.length > 0">
+            <div *ngFor="let item of carrito" class="item-card">
+              <img
+                *ngIf="item.menus.Imagen"
+                [src]="item.menus.Imagen"
+                alt="{{ item.menus.Nombre }}"
+              />
+              <div class="info">
+                <h3>{{ item.menus.Nombre }}</h3>
+                <p>Precio: Q{{ item.PrecioUnitarioEnCarrito }}</p>
+                <p>Cantidad: {{ item.Cantidad }}</p>
+                <p class="subtotal">
+                  Subtotal: Q{{ item.Cantidad * item.PrecioUnitarioEnCarrito }}
+                </p>
+              </div>
+              <button
+                mat-icon-button
+                color="warn"
+                (click)="eliminarItem(item.CarritoItemID)"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+
+            <div class="resumen">
+              <h3>Total: Q{{ total | number : "1.2-2" }}</h3>
+              <button
+                mat-raised-button
+                color="accent"
+                (click)="confirmarPedido()"
+              >
+                Confirmar pedido
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #cargandoTpl>
+          <div class="cargando">
+            <p>Cargando carrito...</p>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+    <app-bottom-nav></app-bottom-nav>
+  </mat-sidenav-container>
+</div>

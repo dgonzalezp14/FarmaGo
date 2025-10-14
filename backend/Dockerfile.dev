@@ -1,0 +1,19 @@
+# ---------- STAGE: development ----------
+FROM node:18-bullseye-slim
+
+WORKDIR /app
+
+# instalar dependencias
+COPY package*.json ./
+
+RUN npm install
+
+# copiamos todo el proyecto
+COPY . .
+
+# Generamos el cliente de Prisma después de copiar el esquema
+RUN npx prisma generate
+
+EXPOSE 3000
+
+CMD ["npx", "ts-node-dev", "-r", "tsconfig-paths/register", "--respawn", "--transpile-only", "src/main.ts"]
