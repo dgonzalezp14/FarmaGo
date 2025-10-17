@@ -27,11 +27,11 @@
             <div *ngFor="let item of carrito" class="item-card">
               <img
                 *ngIf="item.menus.Imagen"
-                [src]="item.menus.Imagen"
+                [src]="'data:image/png;base64,'+item.menus.Imagen"
                 alt="{{ item.menus.Nombre }}"
               />
               <div class="info">
-                <h3>{{ item.menus.Nombre }}</h3>
+                <h3>{{ item.Descripcion }}</h3>
                 <p>Precio: Q{{ item.PrecioUnitarioEnCarrito }}</p>
                 <p>Cantidad: {{ item.Cantidad }}</p>
                 <p class="subtotal">

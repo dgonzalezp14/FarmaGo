@@ -11,6 +11,7 @@ interface CarritoItem {
   CarritoItemID: number;
   MenuID: number;
   Cantidad: number;
+  Descripcion: String; 
 }
 
 interface PedidoConfirmado {

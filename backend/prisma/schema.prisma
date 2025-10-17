@@ -202,6 +202,7 @@ model carritoitem {
   PrecioUnitarioEnCarrito Decimal  @db.Decimal(6, 2)
   Notas                   String?  @db.VarChar(255)
   FechaAdicion            DateTime @default(now()) @db.DateTime(0)
+  Descripcion             String?  @db.VarChar(600)
   clientes                clientes @relation(fields: [ClienteID], references: [ClienteID], onDelete: Cascade, onUpdate: NoAction, map: "fk_carrito_cliente")
   menus                   menus    @relation(fields: [MenuID], references: [MenuID], onDelete: Cascade, onUpdate: NoAction, map: "fk_carrito_menu")
 

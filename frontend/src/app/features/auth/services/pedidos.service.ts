@@ -26,13 +26,13 @@ export interface DetallePedido {
     ProductoID: number;
     NombreProducto: string;
   };
-  menu?: {
+  menus: {
     Descripcion: string;
     Precio: number;
-    Imagen?: string;
+    Imagen: string;
     UbicacionID?: number;
   };
-  ubicaciones?: {
+  ubicaciones: {
     Municipio: string;
   };
 }

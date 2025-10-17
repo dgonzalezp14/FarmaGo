@@ -63,6 +63,7 @@ export class PedidosComponent implements OnInit {
 
     this.pedidosService.obtenerDetallePedido(pedidoId).subscribe({
       next: (data: any) => {
+        console.log('esto viene en la respuesta del backend',data); 
         const detallesArray = data && data.detalle ? data.detalle : data;
         this.detallesPedido = Array.isArray(detallesArray) ? detallesArray : detallesArray ? [detallesArray] : [];
 

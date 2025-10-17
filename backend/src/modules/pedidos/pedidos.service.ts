@@ -103,22 +103,55 @@ export class PedidosService {
     });
   }
 
-  async obtenerDetallePedido(clienteId: number, pedidoId: number): Promise<detallespedidos[]> {
-    const pedido = await this.prisma.pedidos.findFirst({
-      where: { PedidoID: pedidoId, ClienteID: clienteId },
-    });
+async obtenerDetallePedido(clienteId: number, pedidoId: number): Promise<any[]> {
+  const pedido = await this.prisma.pedidos.findFirst({
+    where: { PedidoID: pedidoId, ClienteID: clienteId },
+  });
 
-    if (!pedido) {
-      throw new NotFoundException('Pedido no encontrado para este cliente.');
-    }
-
-    return this.prisma.detallespedidos.findMany({
-      where: { PedidoID: pedidoId },
-      include: {
-        menus: true, // Incluir detalles del menú
-      },
-    });
+  if (!pedido) {
+    throw new NotFoundException('Pedido no encontrado para este cliente.');
   }
+
+  const detalles = await this.prisma.detallespedidos.findMany({
+    where: { PedidoID: pedidoId },
+    include: {
+      menus: {
+        select: {
+          MenuID: true,
+          Descripcion: true,
+          Precio: true,
+          Imagen: true,
+          UbicacionID: true,
+          productos: {
+            select: {
+              ProductoID: true,
+              NombreProducto: true,
+            },
+          },
+          ubicaciones: {
+            select: {
+              Municipio: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  // Convertir imagen a base64
+  return detalles.map((detalle) => ({
+    ...detalle,
+    menus: detalle.menus
+      ? {
+          ...detalle.menus,
+          Imagen: detalle.menus.Imagen
+            ? Buffer.from(detalle.menus.Imagen).toString('base64')
+            : null,
+        }
+      : null,
+  }));
+}
+
 
   async marcarPedidoRecibido(clienteId: number, pedidoId: number): Promise<pedidos> {
   return this.prisma.$transaction(async (tx) => {

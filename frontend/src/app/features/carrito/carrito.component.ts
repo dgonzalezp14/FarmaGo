@@ -26,6 +26,7 @@ interface Menu {
 interface CarritoItem {
   CarritoItemID: number;
   Cantidad: number;
+  Descripcion: String; 
   PrecioUnitarioEnCarrito: number;
   menus: Menu;
 }
@@ -53,6 +54,7 @@ interface CarritoItem {
   styleUrls: ['./carrito.component.css'],
 })
 export class CarritoComponent implements OnInit {
+  descripcion : String = ''; 
   carrito: CarritoItem[] = [];
   total: number = 0;
   cargando: boolean = true;

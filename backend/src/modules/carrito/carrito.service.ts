@@ -18,7 +18,7 @@ export class CarritoService {
   ): Promise<CarritoItemModel> {
     const itemMenu = await this.prisma.menus.findUnique({
       where: { MenuID: dto.menuId },
-      select: { Precio: true },
+      select: { Precio: true, Descripcion: true },
     });
 
     if (!itemMenu || itemMenu.Precio === null) {
@@ -28,6 +28,7 @@ export class CarritoService {
     }
 
     const precioCapturado = itemMenu.Precio!;
+    const DescripcionCapturada = itemMenu.Descripcion;
 
     //  Buscar si el ítem ya existe en el carrito
     const itemExistente = await this.prisma.carritoitem.findFirst({
@@ -51,18 +52,40 @@ export class CarritoService {
           ClienteID: clienteId,
           MenuID: dto.menuId,
           Cantidad: dto.cantidad,
+          Descripcion: DescripcionCapturada,
           PrecioUnitarioEnCarrito: precioCapturado,
         },
       });
     }
   }
 
-  public async obtenerCarrito(clienteId: number): Promise<CarritoItemModel[]> {
-    return this.prisma.carritoitem.findMany({
-      where: { ClienteID: clienteId },
-      include: { menus: true },
-    });
-  }
+public async obtenerCarrito(clienteId: number) {
+  const carrito = await this.prisma.carritoitem.findMany({
+    where: { ClienteID: clienteId },
+    include: {
+      menus: {
+        select: {
+          MenuID: true,
+          Descripcion: true,
+          Precio: true,
+          Imagen: true,
+        },
+      },
+    },
+  });
+
+  // Convertir el Buffer a Base64
+  return carrito.map((item) => ({
+    ...item,
+    menus: {
+      ...item.menus,
+      Imagen: item.menus.Imagen
+        ? Buffer.from(item.menus.Imagen).toString('base64')
+        : null,
+    },
+  }));
+}
+
 
 
   public async eliminarItem(

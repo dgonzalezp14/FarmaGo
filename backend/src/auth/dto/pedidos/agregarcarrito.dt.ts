@@ -1,4 +1,4 @@
-import { IsInt, Min } from 'class-validator';
+import { IsInt, IsString, Min } from 'class-validator';
 
 export class AgregarCarritoDto {
     @IsInt()
@@ -8,6 +8,10 @@ export class AgregarCarritoDto {
     @IsInt()
     @Min(1)
     cantidad: number;
+
+    @IsString()
+    Descripcion: string;
+    
 }
 
 
