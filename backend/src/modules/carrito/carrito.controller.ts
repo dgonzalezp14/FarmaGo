@@ -6,7 +6,9 @@ import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 import { ClienteID } from '../../auth/decorators/cliente-id.decorator';
 
 @Controller('carrito') 
-@UseGuards(JwtAuthGuard) // Proteger todas las rutas con el token
+// Proteger todas las rutas con el token
+// se utiliza el docorador personalizado de cliente-id.decortors.ts
+@UseGuards(JwtAuthGuard) 
 export class CarritoController {
 
     constructor(private readonly carritoService: CarritoService) {}
@@ -14,7 +16,7 @@ export class CarritoController {
     @Post('items')
     @HttpCode(HttpStatus.OK) 
      async agregarOActualizar(
-        @ClienteID() clienteId: number, // se utiliza el docorador personalizado de cliente-id.decortors.ts
+        @ClienteID() clienteId: number, 
         @Body() dto: AgregarCarritoDto 
     ) {
         console.log(ClienteID);

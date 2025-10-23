@@ -507,7 +507,7 @@ display: flex;
 }
 
 .dot.active {
-  background-color: #ff7300; 
+  background-color: rgb(233, 83, 34); 
 }
 
 /*estilos para recomendaciones */

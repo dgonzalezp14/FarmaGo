@@ -1,0 +1,42 @@
+<mat-toolbar color="primary" class="header">
+  <div class="toolbar-content">
+    <div class="top-row">
+      <div class="search-bar">
+        <mat-form-field appearance="outline" class="full-width-search">
+          <input
+            matInput
+            placeholder="Buscar platillos..."
+            class="no-border"
+            [formControl]="searchControl"
+            [matAutocomplete]="auto"
+          />
+        </mat-form-field>
+
+        <mat-autocomplete
+          #auto="matAutocomplete"
+          [displayWith]="displayFn"
+          (optionSelected)="onMenuSelected($event.option.value)"
+        >
+          <mat-option *ngFor="let menu of filteredMenus | async" [value]="menu">
+            {{ menu.Descripcion }}
+          </mat-option>
+        </mat-autocomplete>
+      </div>
+
+      <div class="header-icons">
+        <div class="icon-serch" (click)="goToCart()">
+          <mat-icon>shopping_cart</mat-icon>
+        </div>
+        <div class="icon-serch">
+          <a routerLink="/notifications"><mat-icon>notifications</mat-icon></a>
+        </div>
+        <div class="icon-serch">
+          <button mat-icon-button (click)="drawer?.open()">
+            <mat-icon>account_circle</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+   
+  </div>
+</mat-toolbar>

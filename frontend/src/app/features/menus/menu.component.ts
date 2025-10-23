@@ -134,17 +134,27 @@ export class MenuComponent implements OnInit {
     }
   }
 
-  agregarAlCarrito(menuId: number): void {
-    this.isLoading = true;
-    const cantidad = this.getCantidad(menuId);
-    const dto = { menuId, cantidad };
+agregarAlCarrito(menu: any): void {
+  this.isLoading = true;
+  const cantidad = this.getCantidad(menu.MenuID);
 
-    this.carritoService.agregarOActualizarItem(dto).subscribe({
-      next: () => alert(`¡${cantidad} producto(s) agregado(s) al carrito!`),
-      error: (err) => this.manejarError(err),
-      complete: () => this.isLoading = false
-    });
-  }
+  // Calcular el precio final con descuento si existe
+  const precioBase = Number(menu.Precio);
+  const porcentaje = Number(menu.PorcentajeDescuento || 0);
+  const precioFinal = precioBase - (precioBase * (porcentaje / 100));
+
+  const dto = {
+    menuId: menu.MenuID,
+    cantidad,
+    precioUnitarioEnCarrito: precioFinal
+  };
+
+  this.carritoService.agregarOActualizarItem(dto).subscribe({
+    next: () => alert(`¡${cantidad} producto(s) agregado(s) al carrito!`),
+    error: (err) => this.manejarError(err),
+    complete: () => this.isLoading = false
+  });
+}
 
   cancelarAccion(menu: any): void {
     this.cantidades[menu.MenuID] = 1;

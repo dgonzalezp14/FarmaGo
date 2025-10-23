@@ -1,0 +1,91 @@
+<div class="app-layout">
+  <mat-sidenav-container class="sidenav-container">
+
+    <!-- Sidebar lateral -->
+    <mat-sidenav #drawer mode="over" position="end" class="sidebar-menu">
+      <app-sidebar [drawer]="drawer"></app-sidebar>
+    </mat-sidenav>
+
+    <!-- Contenido principal -->
+    <div class="content">
+
+      <!-- Header -->
+      <app-header [drawer]="drawer"></app-header>
+
+      <!-- Detalle del menú -->
+      <div class="menu-container" *ngIf="menuDetalle">
+        <div class="menu-card">
+        <!-- Imagen del producto -->
+        <div class="menu-img">
+          <img *ngIf="menuDetalle.Imagen" [src]="menuDetalle.Imagen" alt="{{ menuDetalle.productos?.NombreProducto }}">
+          <div *ngIf="!menuDetalle.Imagen" class="menu-placeholder">
+            <p>Sin imagen</p>
+          </div>
+        </div>
+
+        <!-- Información -->
+        <div class="menu-info">
+          <h3>{{ menuDetalle.productos?.NombreProducto }}</h3>
+          <p>{{ menuDetalle.Descripcion }}</p>
+          <p><strong>Precio:</strong> Q{{ menuDetalle.Precio }}</p>
+          <p><strong>Ubicación:</strong> {{ menuDetalle.ubicaciones?.Municipio }}</p>
+
+          <!-- Selector de cantidad -->
+          <div class="cantidad-selector">
+            <button 
+              mat-icon-button 
+              color="accent" 
+              (click)="cambiarCantidad(menuDetalle.MenuID, -1)" 
+              [disabled]="getCantidad(menuDetalle.MenuID) <= 1">
+              <mat-icon>remove</mat-icon>
+            </button>
+            
+            <input 
+              type="number" 
+              min="1" 
+              max="99" 
+              [value]="getCantidad(menuDetalle.MenuID)"
+              readonly 
+              class="cantidad-input">
+
+            <button 
+              mat-icon-button 
+              color="accent" 
+              (click)="cambiarCantidad(menuDetalle.MenuID, 1)">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+
+          <!-- Acciones -->
+          <div class="menu-actions">
+            <button 
+              mat-button 
+              color="warn" 
+              (click)="cancelarAccion(menuDetalle)">
+              Cancelar
+            </button>
+            
+            <button 
+              mat-raised-button 
+              color="primary" 
+              (click)="agregarAlCarrito(menuDetalle)"
+              [disabled]="isLoading">
+              <mat-icon>shopping_cart</mat-icon>
+              Agregar al Carrito
+            </button>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- Si no hay menú -->
+      <div class="no-menu" *ngIf="!menuDetalle && !isLoading">
+        <p>Platillo no encontrado.</p>
+      </div>
+    </div>
+
+    <!-- Barra inferior -->
+    <app-bottom-nav></app-bottom-nav>
+
+  </mat-sidenav-container>
+</div>

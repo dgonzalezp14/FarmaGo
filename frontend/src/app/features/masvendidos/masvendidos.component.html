@@ -1,0 +1,109 @@
+<div class="app-layout">
+  <mat-sidenav-container class="sidenav-container">
+    
+    <!-- Barra lateral -->
+    <mat-sidenav #drawer mode="over" position="end" class="sidebar-menu">
+      <app-sidebar [drawer]="drawer"></app-sidebar>
+    </mat-sidenav>
+
+    <div class="content">
+      
+      <!-- Header -->
+      <app-header [drawer]="drawer"></app-header>
+
+      <!-- Pantalla de carga -->
+      <div *ngIf="loadingData" class="loading-overlay">
+        <mat-spinner diameter="60"></mat-spinner>
+        <p>Cargando productos más vendidos...</p>
+      </div>
+
+      <!-- Contenedor de menús -->
+      <div class="menu-container" *ngIf="!loadingData && menus.length > 0">
+        <div *ngFor="let menu of menus" class="menu-card mat-elevation-z2">
+          
+          <!-- Imagen del menú -->
+          <div class="menu-img">
+            <img *ngIf="menu.Imagen" [src]="menu.Imagen" alt="{{ menu.productos?.NombreProducto }}">
+            <div *ngIf="!menu.Imagen" class="menu-placeholder">
+              <mat-icon>image_not_supported</mat-icon>
+              <p>Sin imagen disponible</p>
+            </div>
+          </div>
+
+          <!-- Información del menú -->
+          <div class="menu-info">
+            <h3 class="menu-title">{{ menu.productos?.NombreProducto }}</h3>
+            <p class="menu-description">{{ menu.Descripcion }}</p>
+
+            <p class="menu-price">
+              <strong>Precio:</strong> 
+              <span>Q{{ menu.Precio | number:'1.2-2' }}</span>
+            </p>
+
+            <p class="menu-location">
+              <strong>Ubicación:</strong> 
+              <span>{{ menu.ubicaciones?.Municipio || 'No especificada' }}</span>
+            </p>
+
+            <!-- Selector de cantidad -->
+            <div class="cantidad-selector">
+              <button 
+                mat-icon-button 
+                color="accent" 
+                (click)="cambiarCantidad(menu.MenuID, -1)" 
+                [disabled]="getCantidad(menu.MenuID) <= 1">
+                <mat-icon>remove</mat-icon>
+              </button>
+              
+              <input 
+                type="number" 
+                min="1" 
+                max="99" 
+                [value]="getCantidad(menu.MenuID)"
+                readonly 
+                class="cantidad-input">
+
+              <button 
+                mat-icon-button 
+                color="accent" 
+                (click)="cambiarCantidad(menu.MenuID, 1)">
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+
+            <!-- Acciones del menú -->
+            <div class="menu-actions">
+              <button 
+                mat-stroked-button 
+                color="warn" 
+                (click)="cancelarAccion(menu)">
+                <mat-icon>cancel</mat-icon>
+                Cancelar
+              </button>
+              
+              <button 
+                mat-raised-button 
+                color="primary" 
+                (click)="agregarAlCarrito(menu)"
+                [disabled]="isLoading">
+                <mat-icon>shopping_cart</mat-icon>
+                Agregar al Carrito
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mensaje si no hay productos -->
+      <div *ngIf="!loadingData && menus.length === 0" class="no-data-message">
+        <mat-icon>sentiment_dissatisfied</mat-icon>
+        <h2>No hay productos más vendidos registrados.</h2>
+        <p>Vuelve más tarde para ver las novedades.</p>
+      </div>
+    </div>
+
+    <!-- Navegación inferior -->
+    <app-bottom-nav></app-bottom-nav>
+
+  </mat-sidenav-container>
+</div>
