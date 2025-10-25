@@ -291,8 +291,9 @@ display: flex;
   justify-content: flex-start;
   gap: 15px; 
   width: 100%;
-  padding: 0;
-  margin: 0;
+  padding: 25px;
+  margin: 1px;
+  padding-left: 0px;
   /*justify-items: stretch;  /* 🔹 asegura que los items llenen la columna */
   justify-content: flex-start;
 }
@@ -345,7 +346,7 @@ display: flex;
 
 /* Estilos generales de la sección */
 .section-descuentos {
-  margin-bottom: 20px;
+  margin-bottom: 50px;
 }
 
 .section-header h3 {
@@ -486,12 +487,12 @@ display: flex;
 /*estilos para recomendaciones */
 .recommendation-grid {
   display: flex; /* 🔹 Cambia Grid por Flexbox */
-  flex-wrap: nowrap; /* 🔹 No permitir salto de línea */
-  overflow-x: auto; /* 🔹 Scroll horizontal si hay más de 4 */
-  gap: 10px;
-  margin-top: 15px;
+  flex-wrap:nowrap; /* 🔹 No permitir salto de línea */
+  overflow-x: scroll; /* 🔹 Scroll horizontal si hay más de 4 */
+  gap: 25px;
+  margin-top: 1px;
   scroll-behavior: smooth;
-  padding-bottom: 8px;
+  padding-bottom: 0%;
 }
 
 /* Oculta el scroll visual, pero mantiene funcionalidad */
@@ -504,8 +505,8 @@ display: flex;
 }
 
 .recommendation-card {
-  flex: 0 0 22%; /* 🔹 Equivale a 4 por fila aprox */
-  min-width: 200px; /* 🔹 Evita que se deformen */
+  flex: 0 0 10%; /* 🔹 Equivale a 4 por fila aprox */
+  min-width: 450px; /* 🔹 Evita que se deformen */
   max-width: 250px;
   border-radius: 8px;
   overflow: hidden;
@@ -523,9 +524,10 @@ display: flex;
 /* Estilo de la Imagen */
 .card-image-rec {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: auto; 
   object-fit: cover;
   display: block;
+  
 }
 
 /* Estilo del Precio Overlay */
@@ -677,4 +679,8 @@ a.menu-item.bottom-item {
     margin-top: auto; 
     border-top: 1px solid rgba(255, 255, 255, 0.3);
     border-bottom: none; 
+}
+
+.sidenav-container {
+  flex: 1; 
 }

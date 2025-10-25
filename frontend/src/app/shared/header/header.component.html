@@ -2,11 +2,11 @@
   <div class="toolbar-content">
     <div class="top-row">
       <div class="search-bar">
-        <mat-form-field appearance="outline" class="full-width-search">
+        <mat-form-field appearance="outline" [subscriptSizing]="'dynamic'" class="search-bar">
           <input
             matInput
             placeholder="Buscar platillos..."
-            class="no-border"
+           
             [formControl]="searchControl"
             [matAutocomplete]="auto"
           />

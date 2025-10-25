@@ -8,6 +8,7 @@ import { CarritoComponent } from './features/carrito/carrito.component';
 import { PedidosComponent } from './features/pedidos/pedidos.component';
 import { MasVendidosPageComponent } from './features/masvendidos/masvendidos.component';
 import { BusquedaComponent } from './features/busqueda/busqueda.component';
+import { PerfilComponent } from './features/perfil/perfil.component';
 
 export const routes: Routes = [
     {path: '', component: HomeComponent },
@@ -20,7 +21,7 @@ export const routes: Routes = [
    {path: 'menus/todo', component: MenuComponent},
    {path: 'menus/mas-vendidos', component: MasVendidosPageComponent},
    {path: 'menus/busqueda/:id', component: BusquedaComponent},
-
+   {path: 'perfil', component: PerfilComponent},
    {path: '**', redirectTo: '' },
     
 ];

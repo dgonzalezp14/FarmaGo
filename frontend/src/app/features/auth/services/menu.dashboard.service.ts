@@ -10,7 +10,6 @@ MenuID: number;
  productos?: { NombreProducto?: string | null };
  ubicaciones?: { Municipio?: string | null }; 
  PorcentajeDescuento: number;
-
 }
 
 export interface DescuentoItem extends MenuItem {

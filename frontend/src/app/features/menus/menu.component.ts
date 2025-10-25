@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -11,11 +11,13 @@ import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { MatButtonModule } from '@angular/material/button';
 import { MatListModule } from '@angular/material/list';
 import { MatInputModule } from '@angular/material/input'; 
-import { CarritoService } from '../auth/services/carrito.service';
+import { CarritoService, AgregarCarritoDto } from '../auth/services/carrito.service';
 import { AuthService } from '../auth/services/auth.service';
 import { SidebarComponent } from '../../shared/sidebar/sidebar.component';
 import { BottomNavComponent } from '../../shared/bottomnav/bottom-nav.component';
 import { AppHeaderComponent } from '../../shared/header/header.component';
+import { MenuItem } from '../auth/services/menu.dashboard.service';
+
 
 @Component({
   selector: 'app-menu',
@@ -51,7 +53,7 @@ export class MenuComponent implements OnInit {
     private route: ActivatedRoute,
     private carritoService: CarritoService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -134,7 +136,14 @@ export class MenuComponent implements OnInit {
     }
   }
 
-agregarAlCarrito(menu: any): void {
+agregarAlCarrito(menu: MenuItem) {
+
+   if (!this.authService.getToken()) {
+    alert('Debes iniciar sesión primero.');
+    this.authService.logout();
+    this.router.navigate(['/login']);
+    return;
+  }
   this.isLoading = true;
   const cantidad = this.getCantidad(menu.MenuID);
 
@@ -142,19 +151,21 @@ agregarAlCarrito(menu: any): void {
   const precioBase = Number(menu.Precio);
   const porcentaje = Number(menu.PorcentajeDescuento || 0);
   const precioFinal = precioBase - (precioBase * (porcentaje / 100));
-
-  const dto = {
+  console.log('revisar este ',menu.MenuID);
+  const dto: AgregarCarritoDto = {
     menuId: menu.MenuID,
-    cantidad,
-    precioUnitarioEnCarrito: precioFinal
+    cantidad: cantidad,
+    precioUnitarioEnCarrito: 0
   };
-
+  console.log(menu.MenuID);
   this.carritoService.agregarOActualizarItem(dto).subscribe({
     next: () => alert(`¡${cantidad} producto(s) agregado(s) al carrito!`),
     error: (err) => this.manejarError(err),
     complete: () => this.isLoading = false
   });
 }
+
+
 
   cancelarAccion(menu: any): void {
     this.cantidades[menu.MenuID] = 1;

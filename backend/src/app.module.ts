@@ -6,9 +6,10 @@ import { AuthModule } from './auth/auth.module';
 import { MenusModule } from '@modules/menu/menu.module';
 import { PedidosModule } from '@modules/pedidos/pedidos.module';
 import { CarritoModule } from '@modules/carrito/carrito.module';
+import { UsuariosModule } from '@modules/usuarios/usuarios.module';
 
 @Module({
-  imports: [PrismaModule,  AuthModule, MenusModule, PedidosModule, CarritoModule],
+  imports: [PrismaModule,  AuthModule, MenusModule, PedidosModule, CarritoModule, UsuariosModule],
   controllers: [AppController],
   providers: [AppService],
 })

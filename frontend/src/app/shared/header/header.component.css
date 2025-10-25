@@ -8,6 +8,13 @@
     border-bottom-left-radius: 50px;
 }
 
+::ng-deep .mdc-text-field--outlined .mdc-notched-outline__leading,
+::ng-deep .mdc-text-field--outlined .mdc-notched-outline__notch,
+::ng-deep .mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border: none !important;
+  padding: 0px;
+}
+
 .no-border {
 border: none;
   outline: none;
@@ -45,21 +52,24 @@ border: none;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 10px;
+  
+   
 }
 
 /*Reglas Generales para la Barra de Bsqueda */
 .search-bar {
-display: flex;
+display: grid;
   align-items: center;
   flex: 1 1 auto; 
   min-width: 0; 
   max-width: 400px;
-  border-radius: 100px;
+  border-radius: 500px;
   background-color: #fff;
-  padding: 8px 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  margin: 15px;
-  box-sizing: border-box;
+  padding: 0px ;
+ /*box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);*/
+  margin: 0px;
+
 }
 
 .search-bar .search-input {
@@ -622,3 +632,4 @@ a.menu-item.bottom-item {
     border-top: 1px solid rgba(255, 255, 255, 0.3);
     border-bottom: none; 
 }
+

@@ -25,6 +25,7 @@
 
           <!-- Información del menú -->
           <div class="menu-info">
+            <h1>{{menu.MenuID}}</h1>
             <h3>{{ menu.productos?.NombreProducto }}</h3>
             <p>{{ menu.Descripcion }}</p>
             <p><strong>Precio:</strong> Q{{ menu.Precio }}</p>
@@ -72,7 +73,7 @@
               <button 
                 mat-raised-button 
                 color="primary" 
-                (click)="agregarAlCarrito(menu.MenuID)"
+                (click)="agregarAlCarrito(menu)"
                 [disabled]="isLoading"
               >
                 <mat-icon>shopping_cart</mat-icon>
