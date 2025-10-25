@@ -10,7 +10,7 @@ interface LoginResponse {
   providedIn: 'root'
 })
 export class AuthService {
-  private loginUrl = 'http://localhost:3000/auth/login'; 
+  private loginUrl = 'https://dropit-production-3fe9.up.railway.app/auth/login'; 
   private readonly TOKEN_KEY = 'jwt_token'; // Clave para localStorage
 
   constructor(private http: HttpClient) {}

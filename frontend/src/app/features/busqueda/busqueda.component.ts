@@ -51,7 +51,7 @@ export class BusquedaComponent implements OnInit {
   isLoading: boolean = false;
   cantidades: { [menuId: number]: number } = {};
   
-  private apiUrl = 'http://localhost:3000/menus';
+  private apiUrl = 'https://dropit-production-3fe9.up.railway.app/menus';
 
   constructor(
     private route: ActivatedRoute,

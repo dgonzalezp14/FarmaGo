@@ -41,7 +41,7 @@ export interface DetallePedido {
   providedIn: 'root'
 })
 export class PedidosService {
-  private apiUrl = 'http://localhost:3000/pedidos';
+  private apiUrl = 'https://dropit-production-3fe9.up.railway.app/pedidos';
 
   constructor(private http: HttpClient) {}
 

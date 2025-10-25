@@ -4,14 +4,20 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  //Habilitar CORS para permitir peticiones desde Angular (localhost:4200)
- app.enableCors({
-  origin: 'http://localhost:4200',
-  credentials: true,
-  allowedHeaders: ['Content-Type', 'Authorization'], // <-- clave para JWT
-});
+  // Habilitar CORS para desarrollo y producción
+  app.enableCors({
+    origin: [
+      'http://localhost:4200',                   // desarrollo local
+      'https://dropit-production-3fe9.up.railway.app' // reemplaza con tu URL de Netlify
+    ],
+    credentials: true,
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+  });
 
-
-  await app.listen(process.env.PORT ?? 3000);
+  // Puerto dinámico asignado por Railway o 3000 por defecto
+  const port = process.env.PORT || 3000;
+  await app.listen(port);
+  console.log(`Server running on port ${port}`);
 }
 bootstrap();

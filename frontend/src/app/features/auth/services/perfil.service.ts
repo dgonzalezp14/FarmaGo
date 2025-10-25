@@ -31,7 +31,7 @@ export interface PerfilResponse {
   providedIn: 'root'
 })
 export class PerfilService {
-  private apiUrl = 'http://localhost:3000/perfil';
+  private apiUrl = 'https://dropit-production-3fe9.up.railway.app/perfil';
 
   constructor(private http: HttpClient) {}
 

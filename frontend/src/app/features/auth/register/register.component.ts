@@ -147,7 +147,7 @@ export class RegisterComponent implements OnInit {
 
       const formValue = this.registerForm.value;
 
-      this.http.post('http://localhost:3000/auth/register', formValue)
+      this.http.post('https://dropit-production-3fe9.up.railway.app/auth/register', formValue)
         .subscribe({
           next: () => {
             this.isLoading = false;

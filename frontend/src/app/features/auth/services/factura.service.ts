@@ -35,7 +35,7 @@ export interface DetalleFactura {
 })
 export class FacturasService {
 
-  private baseUrl = 'http://localhost:3000/facturas'; // Ajustar según tu backend
+  private baseUrl = 'https://dropit-production-3fe9.up.railway.app/facturas'; // Ajustar según tu backend
 
   constructor(private http: HttpClient) {}
 

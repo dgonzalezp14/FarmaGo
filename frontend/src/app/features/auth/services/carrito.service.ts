@@ -34,7 +34,7 @@ export interface PedidoConfirmado {
   providedIn: 'root',
 })
 export class CarritoService {
-  private apiUrl = 'http://localhost:3000'; 
+  private apiUrl = 'https://dropit-production-3fe9.up.railway.app'; 
 
   constructor(private http: HttpClient) {}
 

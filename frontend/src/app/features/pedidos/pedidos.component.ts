@@ -147,7 +147,7 @@ imprimirFactura(pedidoId: number): void {
     return;
   }
 
-  this.http.get(`http://localhost:3000/facturas/detalle/${pedidoId}`, {
+  this.http.get(`https://dropit-production-3fe9.up.railway.app/facturas/detalle/${pedidoId}`, {
     headers: { Authorization: `Bearer ${token}` }, 
     responseType: 'blob' 
   }).subscribe({
