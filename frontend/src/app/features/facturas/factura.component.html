@@ -1,0 +1,100 @@
+<div class="app-layout">
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #drawer mode="over" position="end" class="sidebar-menu">
+      <app-sidebar [drawer]="drawer"></app-sidebar>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <app-header [drawer]="drawer"></app-header>
+
+      <div class="facturas-container">
+        <h2>Mis Facturas</h2>
+
+        <div *ngIf="cargandoInicial">
+          <p>Cargando facturas...</p>
+        </div>
+
+        <div *ngIf="!cargandoInicial && facturas.length === 0">
+          <p>No tienes facturas generadas.</p>
+        </div>
+
+        <div *ngFor="let factura of facturas" class="factura-card">
+          <mat-card>
+            <mat-card-title>Factura #{{ factura.FacturaID }}</mat-card-title>
+            <mat-card-content>
+              <p>Fecha emisión: {{ factura.FechaEmision | date:'short' }}</p>
+              <p>Total: Q{{ factura.Total }}</p>
+              <button mat-raised-button color="primary" (click)="verDetalles(factura)">
+                Ver Detalles
+              </button>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Modal de detalles de la factura -->
+        <div class="detalles-overlay" *ngIf="facturaSeleccionada">
+          <div class="detalles-modal" id="factura-detalle">
+            <h3>Factura #{{ facturaSeleccionada.FacturaID }}</h3>
+            <button mat-icon-button class="cerrar" (click)="cerrarDetalles()">
+              <mat-icon>close</mat-icon>
+            </button>
+
+            <div *ngIf="cargandoDetalles">Cargando detalles...</div>
+
+            <div *ngIf="!cargandoDetalles && detallesFactura.length > 0">
+              
+              <!-- Encabezado cliente -->
+              <div class="encabezado-factura">
+                <p><strong>Cliente:</strong> {{ facturaSeleccionada.cliente?.Nombres }} {{ facturaSeleccionada.cliente?.Apellidos }}</p>
+                <p><strong>Correo:</strong> {{ facturaSeleccionada.cliente?.Correo }}</p>
+                <p><strong>Celular:</strong> {{ facturaSeleccionada.cliente?.Celular }}</p>
+                <p><strong>Fecha emisión:</strong> {{ facturaSeleccionada.FechaEmision | date:'short' }}</p>
+              </div>
+
+              <!-- Detalle de pedido -->
+              <h4>Detalle del Pedido #{{ detallesFactura[0].PedidoID }}</h4>
+              <table border="1" cellspacing="0" cellpadding="5">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio Unitario</th>
+                    <th>Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let detalle of detallesFactura">
+                    <td>{{ detalle.menus.Descripcion }}</td>
+                    <td>{{ detalle.Cantidad }}</td>
+                    <td>Q{{ detalle.menus.Precio }}</td>
+                    <td>Q{{ detalle.SubTotal }}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <p><strong>Subtotal:</strong> Q{{ calcularSubtotal() }}</p>
+              <p><strong>Costo de envío:</strong> Q{{ obtenerCostoEnvio() }}</p>
+              <p><strong>Total:</strong> Q{{ facturaSeleccionada.Total }}</p>
+
+              <!-- Método de pago -->
+              <p><strong>Método de pago:</strong> {{ facturaSeleccionada.metodoPago?.Descripcion }}</p>
+
+              <button mat-raised-button color="accent" (click)="imprimirFactura()">
+                Imprimir Factura
+              </button>
+              <button mat-raised-button (click)="cerrarDetalles()">Cerrar</button>
+
+            </div>
+
+            <div *ngIf="!cargandoDetalles && detallesFactura.length === 0">
+              <p>No hay detalles para esta factura.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <app-bottom-nav></app-bottom-nav>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

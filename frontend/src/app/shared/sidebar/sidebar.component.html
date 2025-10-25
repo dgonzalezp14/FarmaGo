@@ -27,14 +27,14 @@
       <span>Mi Perfil</span>
     </a>
 
-    <a class="menu-item" routerLink="/direccion" (click)="drawer.close()">
+    <a class="menu-item" routerLink="/perfil/direccion" (click)="drawer.close()">
       <div class="iconos-sidebar">
         <mat-icon>location_on</mat-icon>
       </div>
       <span>Dirección</span>
     </a>
 
-    <a class="menu-item" routerLink="/pago" (click)="drawer.close()">
+    <a class="menu-item" routerLink="/pagos" (click)="drawer.close()">
       <div class="iconos-sidebar">
         <mat-icon>credit_card</mat-icon>
       </div>
@@ -43,20 +43,12 @@
 
     <mat-divider></mat-divider>
 
-    <a class="menu-item" routerLink="/contacto" (click)="drawer.close()">
-      <div class="iconos-sidebar">
-        <mat-icon>headset_mic</mat-icon>
-      </div>
-      <span>Contáctanos</span>
-    </a>
-
-    <a class="menu-item" routerLink="/faq" (click)="drawer.close()">
-      <div class="iconos-sidebar">
-        <mat-icon>help_outline</mat-icon>
-      </div>
-      <span>Preguntas Frecuentes</span>
-    </a>
-
+   <a class="menu-item" href="https://wa.me/50259691444?text=Hola,%20necesito%20información%20sobre%20mi%20pedido" target="_blank" (click)="drawer.close()">
+  <div class="iconos-sidebar">
+    <mat-icon>headset_mic</mat-icon>
+  </div>
+  <span>Contáctanos</span>
+</a>
     <a class="menu-item bottom-item" (click)="logout()">
       <div class="iconos-sidebar">
         <mat-icon>logout</mat-icon>

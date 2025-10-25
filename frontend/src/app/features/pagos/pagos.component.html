@@ -1,0 +1,17 @@
+<div class="app-layout">
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #drawer mode="over" position="end" class="sidebar-menu">
+      <app-sidebar [drawer]="drawer"></app-sidebar>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <app-header [drawer]="drawer"></app-header>
+
+      <div class="perfil-wrapper">
+        <h3>En este momento solo contamos con pagos en efectivo, pronto tendremos opciones de pago con tarjeta de crédito y débito en linea, esperalo...</h3>
+      
+</div>
+      <app-bottom-nav></app-bottom-nav>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

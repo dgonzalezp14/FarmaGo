@@ -8,6 +8,10 @@ import { PedidosService, Pedido, DetallePedido } from '../auth/services/pedidos.
 import { SidebarComponent } from '../../shared/sidebar/sidebar.component';
 import { AppHeaderComponent } from '../../shared/header/header.component';
 import { BottomNavComponent } from '../../shared/bottomnav/bottom-nav.component';
+import { ConfirmacionPedidoComponent } from '../modalconfirm/confirmacion.component';
+import { MatDialog } from '@angular/material/dialog';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { AuthService } from '../auth/services/auth.service';
 
 @Component({
   selector: 'app-pedidos',
@@ -21,7 +25,9 @@ import { BottomNavComponent } from '../../shared/bottomnav/bottom-nav.component'
     SidebarComponent,
     AppHeaderComponent,
     BottomNavComponent,
-    DatePipe
+    DatePipe,
+    HttpClientModule,
+    
   ],
   templateUrl: './pedidos.component.html',
   styleUrls: ['./pedidos.component.css']
@@ -35,7 +41,7 @@ export class PedidosComponent implements OnInit {
   cargandoInicial: boolean = true; 
   cargandoDetalles: boolean = false;
 
-  constructor(private pedidosService: PedidosService) {}
+  constructor(private pedidosService: PedidosService , private dialog: MatDialog, private http: HttpClient) {}
 
   ngOnInit(): void {
     this.cargarPedidos();
@@ -57,30 +63,29 @@ export class PedidosComponent implements OnInit {
     });
   }
 
-  verDetalles(pedidoId: number): void {
-    this.pedidoSeleccionadoId = pedidoId;
-    this.cargandoDetalles = true;
+verDetalles(pedidoId: number): void {
+  this.pedidoSeleccionadoId = pedidoId;
+  this.cargandoDetalles = true;
 
-    this.pedidosService.obtenerDetallePedido(pedidoId).subscribe({
-      next: (data: any) => {
-        console.log('esto viene en la respuesta del backend',data); 
-        const detallesArray = data && data.detalle ? data.detalle : data;
-        this.detallesPedido = Array.isArray(detallesArray) ? detallesArray : detallesArray ? [detallesArray] : [];
+  this.pedidosService.obtenerDetallePedido(pedidoId).subscribe({
+    next: (data: any) => {
+      const detallesArray = data && data.detalle ? data.detalle : data;
+      this.detallesPedido = Array.isArray(detallesArray) ? detallesArray : detallesArray ? [detallesArray] : [];
 
-        // Guardar el estado del pedido para controlar el botón
-        if (this.detallesPedido.length > 0) {
-        //  this.pedidoSeleccionadoEstado = this.detallesPedido[0].| '';
-        }
+      // Aquí asignamos el estado real del pedido
+      const pedido = this.pedidos.find(p => p.PedidoID === pedidoId);
+      this.pedidoSeleccionadoEstado = pedido?.EstadoPedido || 'PENDIENTE';
 
-        this.cargandoDetalles = false;
-      },
-      error: (err) => {
-        console.error('Error cargando detalles:', err);
-        this.detallesPedido = [];
-        this.cargandoDetalles = false;
-      }
-    });
-  }
+      this.cargandoDetalles = false;
+    },
+    error: (err) => {
+      console.error('Error cargando detalles:', err);
+      this.detallesPedido = [];
+      this.cargandoDetalles = false;
+    }
+  });
+}
+
 
   cerrarDetalles(): void {
     this.pedidoSeleccionadoId = null;
@@ -89,7 +94,7 @@ export class PedidosComponent implements OnInit {
     this.cargandoDetalles = false;
   }
 
-  // marcar pedido como recibido
+  /*marcar pedido como recibido
   pedidoRecibido(pedidoId: number | null): void {
     if (!pedidoId) return;
 
@@ -105,5 +110,60 @@ export class PedidosComponent implements OnInit {
       }
     });
   }
+*/
+pedidoRecibido(pedidoId: number | null): void {
+  if (!pedidoId) return;
+
+  const dialogRef = this.dialog.open(ConfirmacionPedidoComponent, { width: '300px' });
+
+  dialogRef.afterClosed().subscribe((confirmado: boolean) => {
+    if (!confirmado) return;
+
+ this.pedidosService.marcarPedidoRecibido(pedidoId).subscribe({
+  next: () => {
+    // Actualizamos el estado del pedido en memoria
+    const pedido = this.pedidos.find(p => p.PedidoID === pedidoId);
+    if (pedido) {
+      pedido.EstadoPedido = 'ENTREGADO';
+    }
+
+    this.pedidoSeleccionadoEstado = 'ENTREGADO';
+    this.cerrarDetalles(); // opcional, si quieres cerrar modal
+  },
+  error: () => {
+    alert('Ocurrió un error al marcar el pedido como recibido.');
+  }
+});
+
+  });
+}
+
+imprimirFactura(pedidoId: number): void {
+  // Obtener el token del AuthService o directamente de localStorage
+  const token = localStorage.getItem('jwt_token'); 
+
+  if (!token) {
+    console.error('No se encontró el token, debe iniciar sesión');
+    return;
+  }
+
+  this.http.get(`http://localhost:3000/facturas/detalle/${pedidoId}`, {
+    headers: { Authorization: `Bearer ${token}` }, 
+    responseType: 'blob' 
+  }).subscribe({
+    next: (blob) => {
+      // Crear un URL temporal y abrirlo en una nueva pestaña
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `factura_${pedidoId}.pdf`; // opcional, nombre del archivo
+      a.click();
+      window.URL.revokeObjectURL(url); // liberar memoria
+    },
+    error: (err) => {
+      console.error('Error al generar PDF:', err);
+    }
+  });
+}
 
 }

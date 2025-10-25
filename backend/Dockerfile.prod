@@ -1,0 +1,38 @@
+# ---------- STAGE 1: build ----------
+FROM node:18-bullseye-slim AS build
+
+WORKDIR /app
+
+# Copiar package.json y package-lock.json
+COPY package*.json ./
+
+# Instalar todas las dependencias
+RUN npm install
+
+# Copiar el resto del proyecto
+COPY . .
+
+# Generar cliente de Prisma
+RUN npx prisma generate
+
+# Construir el backend
+RUN npm run build
+
+# ---------- STAGE 2: producción ----------
+FROM node:18-bullseye-slim
+
+WORKDIR /app
+
+# Copiar solo dependencias de producción
+COPY package*.json ./
+RUN npm install --only=production
+
+# Copiar código compilado desde la etapa build
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/prisma ./prisma  
+
+# Variables de entorno se pasan en docker-compose o Render
+EXPOSE 3000
+
+# Ejecutar el backend compilado
+CMD ["node", "dist/main.js"]

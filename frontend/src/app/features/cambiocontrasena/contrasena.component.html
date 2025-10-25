@@ -1,0 +1,40 @@
+<h2>Cambiar Contraseña</h2>
+
+<form [formGroup]="contrasenaForm">
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Contraseña Actual</mat-label>
+    <input matInput type="password" formControlName="actual">
+    <mat-error *ngIf="contrasenaForm.get('actual')?.invalid && contrasenaForm.get('actual')?.touched">
+      Contraseña actual requerida
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Nueva Contraseña</mat-label>
+    <input matInput type="password" formControlName="nueva">
+    <mat-error *ngIf="contrasenaForm.get('nueva')?.hasError('required') && contrasenaForm.get('nueva')?.touched">
+      Nueva contraseña requerida
+    </mat-error>
+    <mat-error *ngIf="contrasenaForm.get('nueva')?.hasError('minlength') && contrasenaForm.get('nueva')?.touched">
+      Mínimo 6 caracteres
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Repetir Nueva Contraseña</mat-label>
+    <input matInput type="password" formControlName="repetir">
+    <mat-error *ngIf="contrasenaForm.get('repetir')?.invalid && contrasenaForm.get('repetir')?.touched">
+      Debe repetir la nueva contraseña
+    </mat-error>
+    <mat-error *ngIf="contrasenaForm.hasError('mismatch') && contrasenaForm.get('repetir')?.touched">
+      Las contraseñas no coinciden
+    </mat-error>
+  </mat-form-field>
+
+  <div class="modal-actions">
+    <button mat-stroked-button color="warn" type="button" (click)="cancelar()">Cancelar</button>
+    <button mat-raised-button color="primary" type="button" (click)="confirmar()">Confirmar</button>
+  </div>
+
+</form>

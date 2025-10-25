@@ -9,6 +9,9 @@ import { PedidosComponent } from './features/pedidos/pedidos.component';
 import { MasVendidosPageComponent } from './features/masvendidos/masvendidos.component';
 import { BusquedaComponent } from './features/busqueda/busqueda.component';
 import { PerfilComponent } from './features/perfil/perfil.component';
+import { DireccionComponent } from './features/direccion/direccion.component';
+import { PagosComponent } from './features/pagos/pagos.component';
+import { FacturasComponent } from './features/facturas/factura.component';
 
 export const routes: Routes = [
     {path: '', component: HomeComponent },
@@ -22,6 +25,9 @@ export const routes: Routes = [
    {path: 'menus/mas-vendidos', component: MasVendidosPageComponent},
    {path: 'menus/busqueda/:id', component: BusquedaComponent},
    {path: 'perfil', component: PerfilComponent},
+   {path: 'perfil/direccion', component: DireccionComponent},
+   {path: 'pagos', component: PagosComponent},
+   {path: 'facturas', component: FacturasComponent},
    {path: '**', redirectTo: '' },
     
 ];

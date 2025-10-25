@@ -43,4 +43,7 @@ export class PerfilService {
   actualizarPerfil(datos: Partial<Cliente>): Observable<Cliente> {
     return this.http.patch<Cliente>(this.apiUrl, datos);
   }
+  cambiarContrasena(datos: { actual: string; nueva: string }): Observable<any> {
+  return this.http.patch(`${this.apiUrl}/contrasena`, datos);
+}
 }

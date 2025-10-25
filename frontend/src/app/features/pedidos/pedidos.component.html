@@ -72,7 +72,10 @@
             </div>
 
             <!-- Botón para marcar como recibido -->
-            <div class="boton-recibido-container">
+            <div
+              class="boton-recibido-container"
+              *ngIf="pedidoSeleccionadoEstado !== 'ENTREGADO'"
+            >
               <button
                 mat-raised-button
                 color="accent"
@@ -82,10 +85,26 @@
               </button>
             </div>
             <div>
-            <button mat-raised-button color="accent" (click)="cerrarDetalles()">
-              Cerrar
-            </button>
+              <button
+                mat-raised-button
+                color="accent"
+                (click)="cerrarDetalles()"
+              >
+                Cerrar
+              </button>
             </div>
+            <div
+  class="boton-imprimir-container"
+  *ngIf="pedidoSeleccionadoEstado === 'ENTREGADO'"
+>
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="imprimirFactura(pedidoSeleccionadoId!)"
+  >
+    Imprimir Factura
+  </button>
+</div>
           </div>
 
           <div *ngIf="!cargandoDetalles && detallesPedido.length === 0">

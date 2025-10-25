@@ -27,7 +27,7 @@
 
               <mat-form-field appearance="outline">
                 <mat-label>Correo</mat-label>
-                <input matInput formControlName="Correo">
+                <input matInput formControlName="Correo" >
               </mat-form-field>
 
               <mat-form-field appearance="outline">
@@ -36,40 +36,10 @@
                 <mat-error *ngIf="perfilForm.get('Celular')?.invalid">Celular requerido</mat-error>
               </mat-form-field>
 
-              <mat-form-field appearance="outline">
-                <mat-label>Calle</mat-label>
-                <input matInput formControlName="calle">
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>Colonia</mat-label>
-                <input matInput formControlName="colonia">
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>Avenida</mat-label>
-                <input matInput formControlName="avenida">
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>Número Casa</mat-label>
-                <input matInput formControlName="numero_casa">
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>Departamento</mat-label>
-                <input matInput formControlName="departamento">
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>Zona</mat-label>
-                <input matInput formControlName="zona">
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>Municipio</mat-label>
-                <input matInput formControlName="municipio">
-              </mat-form-field>
+              <!-- Botón cambiar contraseña -->
+              <button mat-stroked-button color="warn" type="button" (click)="abrirModalContrasena()">
+                Cambiar Contraseña
+              </button>
 
               <div *ngIf="errorMessage" class="server-error">{{ errorMessage }}</div>
 
