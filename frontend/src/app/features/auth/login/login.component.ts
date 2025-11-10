@@ -62,7 +62,7 @@ onSubmit() {
     error: (err) => {
       console.error('Error de autenticación:', err);
   this.dialog.open(ErrorDialogComponent, {
-    data: { message: 'Correo o contraseña incorrectos' }
+    data: { message: 'Correo o contraseña incorrectos' + err }
   });
     },
     complete: () => this.loading = false

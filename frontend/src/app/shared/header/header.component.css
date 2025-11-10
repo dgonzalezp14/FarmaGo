@@ -34,7 +34,7 @@ border: none;
 .header {
   height: auto;
   padding: 0.5rem 1rem;
-  background-color: rgb(255, 215, 0);
+  background-color: #007FFF;
   border-bottom: 1px solid #eee;
   display: flex;
   flex-direction: column; 

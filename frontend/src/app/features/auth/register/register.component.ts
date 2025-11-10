@@ -60,83 +60,121 @@ export class RegisterComponent implements OnInit {
   }
 
   getGeolocation() {
-    this.errorMessage = null;
+  this.errorMessage = null;
 
-    if (!('geolocation' in navigator)) {
-      this.errorMessage = 'Geolocalización no soportada por su navegador.';
-      return;
-    }
-
-    this.isLoading = true;
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const lat = position.coords.latitude;
-        const lng = position.coords.longitude;
-
-        this.registerForm.patchValue({
-          LatitudDireccion_Default: lat,
-          LongitudDireccion_Default: lng,
-          LatitudDireccion_Actual: lat,
-          LongitudDireccion_Actual: lng,
-        });
-
-        this.isLoading = false;
-        this.mapVisible = true;
-
-        // Inicializa el mapa asegurando que el div exista
-        window.requestAnimationFrame(() => this.initMap(lat, lng));
-      },
-      (error) => {
-        this.isLoading = false;
-        this.errorMessage = 'No se pudo obtener la ubicación. Por favor, habilite el GPS.';
-        console.error('Error al obtener la ubicación:', error);
-      },
-      { enableHighAccuracy: true }
-    );
+  // Si el contexto no es seguro y no es localhost, no intentes geolocalizar
+  const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!window.isSecureContext && !isLocalhost) {
+    this.errorMessage = 'El navegador bloquea la geolocalización en HTTP. Abre el sitio por HTTPS o usa localhost para pruebas.';
+    // Muestra el mapa con una ubicación por defecto (p.ej. Ciudad de Guatemala)
+    //const defaultLat = 14.4778562, defaultLng = -90.6200516;
+    const defaultLat = 14.483058, defaultLng = -90.627112;
+    this.registerForm.patchValue({
+      LatitudDireccion_Default: defaultLat,
+      LongitudDireccion_Default: defaultLng,
+      LatitudDireccion_Actual: defaultLat,
+      LongitudDireccion_Actual: defaultLng,
+    });
+    this.mapVisible = true;
+    window.requestAnimationFrame(() => this.initMap(defaultLat, defaultLng));
+    return;
   }
 
-  private initMap(lat: number, lng: number) {
-    const coords: L.LatLngExpression = [lat, lng];
-    const mapElement = document.getElementById('map');
-    if (!mapElement) return;
+  if (!('geolocation' in navigator)) {
+    this.errorMessage = 'Geolocalización no soportada por su navegador.';
+    return;
+  }
 
-    // Destruye mapa anterior si existe
-    if (this.map) {
-      this.map.remove();
-    }
+  this.isLoading = true;
 
-    // Inicializa el mapa según tu documentación
-    this.map = L.map('map', {
-      center: coords,
-      zoom: 15,
-      scrollWheelZoom: false
-    });
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 19
-    }).addTo(this.map);
-
-    // Marcador arrastrable
-    this.marker = L.marker(coords, { draggable: true }).addTo(this.map)
-      .bindPopup('Arrastra para ajustar tu ubicación')
-      .openPopup();
-
-    this.marker.on('dragend', () => {
-      const pos = this.marker.getLatLng();
       this.registerForm.patchValue({
-        LatitudDireccion_Actual: pos.lat,
-        LongitudDireccion_Actual: pos.lng
+        LatitudDireccion_Default: lat,
+        LongitudDireccion_Default: lng,
+        LatitudDireccion_Actual: lat,
+        LongitudDireccion_Actual: lng,
       });
+
+      this.isLoading = false;
+      this.mapVisible = true;
+      window.requestAnimationFrame(() => this.initMap(lat, lng));
+    },
+    (error) => {
+      this.isLoading = false;
+
+      let msg = 'No se pudo obtener la ubicación.';
+      if (error.code === 1) msg = 'Permiso denegado para acceder a la ubicación.';
+      if (error.code === 2) msg = 'Ubicación no disponible.';
+      if (error.code === 3) msg = 'Tiempo de espera agotado al obtener la ubicación.';
+
+      this.errorMessage = `${msg} Puedes ajustar el pin manualmente en el mapa.`;
+      // Abre mapa con ubicación por defecto para permitir ajuste manual
+      //const defaultLat = 14.4778562, defaultLng = -90.6200516;
+      const defaultLat = 14.483058, defaultLng = -90.627112;
+      this.registerForm.patchValue({
+        LatitudDireccion_Default: defaultLat,
+        LongitudDireccion_Default: defaultLng,
+        LatitudDireccion_Actual: defaultLat,
+        LongitudDireccion_Actual: defaultLng,
+      });
+      this.mapVisible = true;
+      window.requestAnimationFrame(() => this.initMap(defaultLat, defaultLng));
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+  );
+}
+
+private initMap(lat: number, lng: number) {
+  const coords: L.LatLngExpression = [lat, lng];
+  const mapElement = document.getElementById('map');
+  if (!mapElement) return;
+
+  if (this.map) this.map.remove();
+
+  this.map = L.map('map', {
+    center: coords,
+    zoom: 15,
+    scrollWheelZoom: false
+  });
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19
+  }).addTo(this.map);
+
+  // Marcador arrastrable
+  this.marker = L.marker(coords, { draggable: true }).addTo(this.map)
+    .bindPopup('Arrastra o haz clic en el mapa para ajustar tu ubicación')
+    .openPopup();
+
+  // Actualiza form al terminar drag
+  this.marker.on('dragend', () => {
+    const pos = this.marker.getLatLng();
+    this.registerForm.patchValue({
+      LatitudDireccion_Actual: pos.lat,
+      LongitudDireccion_Actual: pos.lng
     });
+  });
 
-    // Evita que el scroll del mapa rompa el layout
-    L.DomEvent.disableScrollPropagation(mapElement);
-    L.DomEvent.disableClickPropagation(mapElement);
+  // Permite fijar la ubicación con un clic
+  this.map.on('click', (e: L.LeafletMouseEvent) => {
+    const pos = e.latlng;
+    this.marker.setLatLng(pos);
+    this.registerForm.patchValue({
+      LatitudDireccion_Actual: pos.lat,
+      LongitudDireccion_Actual: pos.lng
+    });
+  });
 
-    this.map.invalidateSize();
-  }
+  L.DomEvent.disableScrollPropagation(mapElement);
+  L.DomEvent.disableClickPropagation(mapElement);
+  this.map.invalidateSize();
+}
+
 
   onSubmit() {
     this.errorMessage = null;
@@ -147,8 +185,9 @@ export class RegisterComponent implements OnInit {
 
       const formValue = this.registerForm.value;
 
-      this.http.post('https://dropit-production-3fe9.up.railway.app/auth/register', formValue)
-        .subscribe({
+      //this.http.post('http://localhost:3000/auth/register', formValue)  
+      this.http.post('http://guateplast-challenge-mrkzzcndvj.dynamic-m.com:5009/auth/register', formValue)  
+      .subscribe({
           next: () => {
             this.isLoading = false;
             this.registerForm.reset();

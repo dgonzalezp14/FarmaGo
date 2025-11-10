@@ -17,6 +17,7 @@
 
 .sidenav-container {
   flex: 1; 
+  color: #007FFF;
 }
 
 .menu-card {
@@ -30,6 +31,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  background-color: #007FFF;
 }
 
 .menu-card:hover {
@@ -74,7 +76,8 @@
   flex-direction: column;
   height: 100vh;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  background-color: #ff7d0a;
+  background-color: #007FFF !important;
+  color:  #007FFF !important;
    border-top-left-radius: 50px;
     border-bottom-left-radius: 50px;
 }
@@ -97,7 +100,7 @@ border: none;
 .header {
   height: auto;
   padding: 0.5rem 1rem;
-  background-color: gold;
+  background-color: #007FFF;
   border-bottom: 1px solid #eee;
   display: flex;
   flex-direction: column; 
@@ -185,7 +188,7 @@ display: flex;
 /*Eslogan y Subtítulo */
 .welcome-section p {
   font-size: 14px; 
-  color: #ff6600;
+  color: #007FFF;
   margin: 0; 
 }
 
@@ -250,7 +253,7 @@ display: flex;
   display: flex;
   justify-content: space-around;
   padding: 12px 0;
-  background-color: #ff7300;
+  background-color: #007FFF;
   border-top: 1px solid #eee; 
 }
 .bottom-nav mat-icon {
@@ -258,7 +261,7 @@ display: flex;
   color: #888;
   cursor: pointer;
   &.active { 
-    color: #ff6600; 
+    color: #007FFF; 
   }
 }
 
@@ -328,7 +331,7 @@ display: flex;
 
 .section-header a {
   text-decoration: none; 
-  color: #ff7300; 
+  color: #007FFF; 
   font-weight: 500;
 }
 
@@ -347,12 +350,14 @@ display: flex;
   border-radius: 10px; 
   position: relative; 
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background-color: #007FFF;
 }
 
 /* Estilo para la imagen dentro del card */
 .food-card img {
   height: 120px; 
   object-fit: cover; 
+  background-color: #007FFF;
 }
 
 /* Estilo para la etiqueta de precio */
@@ -360,7 +365,7 @@ display: flex;
   position: absolute;
   bottom: 0;
   right: 0;
-  background-color: rgba(255, 115, 0, 0.9); 
+  background-color: #007FFF; 
   color: white;
   padding: 5px 10px;
   border-top-left-radius: 10px;
@@ -413,7 +418,7 @@ display: flex;
   border-radius: 15px; 
   overflow: hidden; 
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  background-color: #ff7300; 
+  background-color: #007FFF; 
     width: calc(100vw - 30px); 
 
 }
@@ -507,7 +512,7 @@ display: flex;
 }
 
 .dot.active {
-  background-color: rgb(233, 83, 34); 
+  background-color: #007FFF; 
 }
 
 /*estilos para recomendaciones */
@@ -548,7 +553,7 @@ display: flex;
   position: absolute;
   top: 0;
   right: 0;
-  background-color: #ff7300; 
+  background-color: #007FFF; 
   color: white;
   padding: 4px 8px;
   border-bottom-left-radius: 8px;
@@ -587,25 +592,29 @@ display: flex;
 .sidenav-full-height {
   height: 100vh; 
   overflow:hiden; 
+  background-color: #007FFF;
 }
 
 .sidebar-menu {
-  background-color:transparent; 
+  background-color: #007FFF; 
+  color: #007FFF;
   width: 80vw;
-  max-width: 320px; 
+  max-width: 320px;
   border-top-left-radius: 50px;
   border-bottom-left-radius: 50px;
-  overflow: hidden;
+  overflow: auto;
 }
+
 
 /* ESTILOS DE LA CABECERA (INFO DE PERFIL Y BOTÓN DE CERRAR) */
 .sidebar-header {
   padding: 20px 15px;
-  color: white;
+  color: #333;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid #007FFF;
+  background-color: #007FFF;
 }
 
 .user-info {
@@ -637,6 +646,14 @@ mat-nav-list {
   padding-top: 0;
   display: flex;
   flex-direction: column;
+  color: #007FFF;
+  background-color: #007FFF !important;
+}
+
+
+mat-sidenav-container {
+  background-color: #007FFF;
+  color: #007FFF;
 }
 
 /*ESTILOS DEL ÍTEM DE MENÚ (La Fila Horizontal) */
@@ -652,6 +669,7 @@ a.menu-item {
   padding: 0 5px;
   box-sizing: border-box;
   text-decoration: none; 
+  background-color: #007FFF !important;
 }
 
 a.menu-item:hover, a.menu-item:focus {
@@ -673,7 +691,7 @@ a.menu-item:hover, a.menu-item:focus {
 
 /* ESTILOS DEL SÍMBOLO DENTRO DEL CÍRCULO */
 .iconos-sidebar mat-icon {
-  color: #ff7300; 
+  color: #007FFF; 
   margin: 0; 
   padding: 0;
   font-size: 20px;
@@ -692,4 +710,6 @@ a.menu-item.bottom-item {
     margin-top: auto; 
     border-top: 1px solid rgba(255, 255, 255, 0.3);
     border-bottom: none; 
+    background-color: #007FFF;
+
 }

@@ -34,7 +34,9 @@ export interface PedidoConfirmado {
   providedIn: 'root',
 })
 export class CarritoService {
-  private apiUrl = 'https://dropit-production-3fe9.up.railway.app'; 
+  //private apiUrl = 'http://localhost:3000';
+  private apiUrl = 'http://guateplast-challenge-mrkzzcndvj.dynamic-m.com:5009';
+  
 
   constructor(private http: HttpClient) {}
 

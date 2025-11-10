@@ -10,7 +10,7 @@ interface LoginResponse {
   providedIn: 'root'
 })
 export class AuthService {
-  private loginUrl = 'https://dropit-production-3fe9.up.railway.app/auth/login'; 
+  private loginUrl = 'http://guateplast-challenge-mrkzzcndvj.dynamic-m.com:5009/auth/login';
   private readonly TOKEN_KEY = 'jwt_token'; // Clave para localStorage
 
   constructor(private http: HttpClient) {}

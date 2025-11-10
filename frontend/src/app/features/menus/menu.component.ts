@@ -46,7 +46,7 @@ export class MenuComponent implements OnInit {
   isLoading: boolean = false; 
   cantidades: { [menuId: number]: number } = {};
 
-  private apiUrl = 'https://dropit-production-3fe9.up.railway.app/menus';
+  private apiUrl = 'http://guateplast-challenge-mrkzzcndvj.dynamic-m.com:5009/menus';
 
   constructor(
     private http: HttpClient, 

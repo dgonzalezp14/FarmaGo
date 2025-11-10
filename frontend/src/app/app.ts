@@ -10,5 +10,5 @@ import { materialModules } from './material/material-imports';
   styleUrls: ['./app.css']
 })
 export class App {
-  protected readonly title = signal('Dropit - Entrega en minutos');
+  protected readonly title = signal('Farmago - Entrega inmediata');
 }

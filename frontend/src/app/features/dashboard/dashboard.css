@@ -27,7 +27,7 @@ border: none;
 .header {
   height: auto;
   padding: 0.5rem 1rem;
-  background-color: gold;
+  background-color: #007FFF;
   border-bottom: 1px solid #eee;
   display: flex;
   flex-direction: column; 
@@ -179,7 +179,7 @@ display: flex;
   display: flex;
   justify-content: space-around;
   padding: 12px 0;
-  background-color: #ff7300;
+  background-color: #007FFF;
   border-top: 1px solid #eee; 
 }
 .bottom-nav mat-icon {
@@ -387,7 +387,7 @@ display: flex;
   border-radius: 15px; 
   overflow: hidden; 
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  background-color: #ff7300; 
+  background-color: #007FFF;  /*dgonzalez*/
     width: calc(100vw - 30px); 
 
 }

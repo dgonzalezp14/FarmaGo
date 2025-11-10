@@ -147,7 +147,7 @@ imprimirFactura(pedidoId: number): void {
     return;
   }
 
-  this.http.get(`https://dropit-production-3fe9.up.railway.app/facturas/detalle/${pedidoId}`, {
+  this.http.get(`http://guateplast-challenge-mrkzzcndvj.dynamic-m.com:5009/facturas/detalle/${pedidoId}`, {
     headers: { Authorization: `Bearer ${token}` }, 
     responseType: 'blob' 
   }).subscribe({

@@ -41,7 +41,7 @@ export interface DetallePedido {
   providedIn: 'root'
 })
 export class PedidosService {
-  private apiUrl = 'https://dropit-production-3fe9.up.railway.app/pedidos';
+  private apiUrl = 'http://guateplast-challenge-mrkzzcndvj.dynamic-m.com:5009/pedidos';
 
   constructor(private http: HttpClient) {}
 

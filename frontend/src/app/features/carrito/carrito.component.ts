@@ -59,7 +59,7 @@ export class CarritoComponent implements OnInit {
   total: number = 0;
   cargando: boolean = true;
   clienteId: number | null = null;
-  apiUrl = 'https://dropit-production-3fe9.up.railway.app/carrito'; 
+  apiUrl = 'http://guateplast-challenge-mrkzzcndvj.dynamic-m.com:5009/carrito'; 
   @ViewChild('drawer') drawer!: MatSidenav;
 
   constructor(private http: HttpClient, private router: Router, private authService: AuthService) {}

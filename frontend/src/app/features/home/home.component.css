@@ -5,7 +5,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: orangered;
+  background-color: #007FFF;
   gap: 0; 
 }
 
@@ -32,8 +32,8 @@
 .btn-hueso {
   background-color: #FAF0E6;     
   color: #333 !important;        
-  border-radius: 25px;
-  padding: 12px 24px;
+  border-radius: 50px;
+  padding: 12px 48px;
   font-weight: 500;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
   transition: background-color 0.3s ease;
@@ -46,8 +46,8 @@
 .btn-huesor {
   background-color: red;    
   color: #333 !important;       
-  border-radius: 25px;
-  padding: 12px 24px;
+  border-radius: 50px;
+  padding: 12px 48px;
   font-weight: 500;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
   transition: background-color 0.3s ease;
@@ -65,7 +65,7 @@
 button.mat-icon-button {
   border-radius: 50% !important;
   background-color: rgba(255, 255, 255, 0.1);
-  width: 40px;
+  width: 80px;
   height: 40px;
   display: flex;
   align-items: center;

@@ -1,11 +1,35 @@
 <mat-toolbar color="primary" class="header">
   <div class="toolbar-content">
     <div class="top-row">
+
+      <div class="header-icons">
+        
+        <div class="icon-serch" (click)="goToDashboard()">
+          <button mat-icon-button color="primary">
+             <mat-icon>home</mat-icon>
+          </button>
+        </div>
+        <div class="icon-serch" (click)="goToTodos() ">
+          <button mat-icon-button color="primary">
+             <mat-icon>medical_services</mat-icon>
+          </button>
+        </div>
+        <div class="icon-serch">
+          <button mat-icon-button (click)="drawer?.open()">
+            <mat-icon>account_circle</mat-icon>
+          </button>
+        </div>
+        <div class="icon-serch" (click)="goToCart()">
+          <mat-icon>shopping_cart</mat-icon>
+        </div>
+
+      </div>
+
       <div class="search-bar">
         <mat-form-field appearance="outline" [subscriptSizing]="'dynamic'" class="search-bar">
           <input
             matInput
-            placeholder="Buscar platillos..."
+            placeholder="Buscar medicamentos 🔍"
            
             [formControl]="searchControl"
             [matAutocomplete]="auto"
@@ -23,19 +47,6 @@
         </mat-autocomplete>
       </div>
 
-      <div class="header-icons">
-        <div class="icon-serch" (click)="goToCart()">
-          <mat-icon>shopping_cart</mat-icon>
-        </div>
-        <div class="icon-serch">
-          <a routerLink="/notifications"><mat-icon>notifications</mat-icon></a>
-        </div>
-        <div class="icon-serch">
-          <button mat-icon-button (click)="drawer?.open()">
-            <mat-icon>account_circle</mat-icon>
-          </button>
-        </div>
-      </div>
     </div>
    
   </div>

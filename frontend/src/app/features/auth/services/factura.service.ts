@@ -35,7 +35,9 @@ export interface DetalleFactura {
 })
 export class FacturasService {
 
-  private baseUrl = 'https://dropit-production-3fe9.up.railway.app/facturas'; // Ajustar según tu backend
+  //private baseUrl = 'http://localhost:3000/facturas'; // Ajustar según tu backend
+  private baseUrl = 'http://guateplast-challenge-mrkzzcndvj.dynamic-m.com:5009/facturas';
+  
 
   constructor(private http: HttpClient) {}
 

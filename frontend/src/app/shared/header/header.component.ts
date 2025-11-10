@@ -80,6 +80,16 @@ export class AppHeaderComponent implements OnInit {
     this.router.navigate(['/carrito/ver']);
   }
 
+goToDashboard() {
+    this.
+
+router.navigate(['/dashboard']);
+  }
+
+goToTodos() {
+    this.router.navigate(['/menus/todo']);
+  }
+
 
 onMenuSelected(menu: MenuItem) {
         if (menu && menu.MenuID) {

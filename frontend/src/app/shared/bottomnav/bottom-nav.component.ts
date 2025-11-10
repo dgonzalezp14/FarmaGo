@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
   template: `
     <div class="bottom-nav">
       <mat-icon (click)="navigate('dashboard')">home</mat-icon>
-      <mat-icon (click)="navigate('/menus/todo')">fastfood</mat-icon>
+      <mat-icon (click)="navigate('/menus/todo')">medical_services</mat-icon>
       <mat-icon (click)="navigate('/menus/todo')">favorite_border</mat-icon>
       <mat-icon (click)="navigate('pedidos')">list_alt</mat-icon>
       <mat-icon (click)="navigateWhatsApp()">headset_mic</mat-icon>

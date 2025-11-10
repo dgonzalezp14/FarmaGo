@@ -167,29 +167,7 @@ display: flex;
 
 /*barra de navegacion inferior*/
 
-.bottom-nav {
-  position: fixed; 
-  bottom: 0; 
-  left: 0; 
-  right: 0;
-  width: 100%; 
-  z-index: 1000;
-  border-top-left-radius: 20px; 
-  border-top-right-radius: 20px; 
-  display: flex;
-  justify-content: space-around;
-  padding: 12px 0;
-  background-color: #ff7300;
-  border-top: 1px solid #eee; 
-}
-.bottom-nav mat-icon {
-  font-size: 24px;
-  color: #888;
-  cursor: pointer;
-  &.active { 
-    color: #ff6600; 
-  }
-}
+
 
 /* Tarjetas de Producto */
 

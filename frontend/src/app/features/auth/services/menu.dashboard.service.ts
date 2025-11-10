@@ -17,7 +17,8 @@ export interface DescuentoItem extends MenuItem {
 
 @Injectable({ providedIn: 'root' })
 export class MenuDashboardService {
-private apiUrl = 'https://dropit-production-3fe9.up.railway.app/menus'; 
+//private apiUrl = 'http://localhost:3000/menus'; 
+private apiUrl = 'http://guateplast-challenge-mrkzzcndvj.dynamic-m.com:5009/menus'; 
 
  constructor(private http: HttpClient) {}
 

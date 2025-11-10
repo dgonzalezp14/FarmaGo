@@ -8,8 +8,9 @@ async function bootstrap() {
   app.enableCors({
     origin: [
       'http://localhost:4200',                   // desarrollo local
-      'https://dropit-production-3fe9.up.railway.app', // reemplaza con tu URL de Netlify
-      'https://dropit-umg-2025.netlify.app'
+      'http://guateplast-challenge-mrkzzcndvj.dynamic-m.com:5009',
+      'http://guateplast-challenge-mrkzzcndvj.dynamic-m.com:5007'
+
     ],
     credentials: true,
     allowedHeaders: ['Content-Type', 'Authorization'],
